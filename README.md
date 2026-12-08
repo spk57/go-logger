@@ -302,11 +302,23 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed troubleshooting steps.
 
 ## Plotting
 
-`plot_logger.py` plots measures from `logger.csv` over time. Dependencies are managed with [uv](https://docs.astral.sh/uv/) (see `pyproject.toml`):
+`plot_logger.py` plots measures from `logger.csv` over time, with one subplot per measure and one line per location. Dependencies are managed with [uv](https://docs.astral.sh/uv/) (see `pyproject.toml`); `uv run` creates `.venv` and installs matplotlib on first use.
 
 ```bash
 uv run plot_logger.py --name temperature --location Office --start-date 2026-12-07 --start-time 08:00
+uv run plot_logger.py -n temperature -n humidity -o plot.png
 uv run plot_logger.py --help
 ```
 
-`uv run` creates `.venv` and installs matplotlib automatically on first use.
+| Option | Description |
+|--------|-------------|
+| `-n`, `--name` | Measure name, e.g. `temperature`. Repeatable. Default: all measures |
+| `-l`, `--location` | Location (case-insensitive). Default: all locations |
+| `-d`, `--start-date` | Start date, `YYYY-MM-DD` (UTC). Default: beginning of file |
+| `-t`, `--start-time` | Start time, `HH:MM[:SS]` (UTC). Default `00:00`; with no date, means today |
+| `-o`, `--output` | Save to an image file instead of opening a window |
+| `-f`, `--file` | CSV file to read. Default: `logger.csv` |
+
+Notes:
+- Only `logging` transactions are plotted; notes and `set_location` rows are skipped.
+- Rows with an empty location appear as `(none)` unless filtered with `--location`.
