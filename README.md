@@ -320,5 +320,5 @@ uv run plot_logger.py --help
 | `-f`, `--file` | CSV file to read. Default: `logger.csv` |
 
 Notes:
-- Only `logging` transactions are plotted; notes and `set_location` rows are skipped.
+- Only measurement rows (transaction `logging` or blank) are plotted; notes and `set_location` rows are skipped.
 - Rows with an empty location appear as `(none)` unless filtered with `--location`.

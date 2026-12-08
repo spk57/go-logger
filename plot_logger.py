@@ -61,7 +61,7 @@ def main():
     series = defaultdict(lambda: ([], []))  # (name, location) -> (times, values)
     with open(args.file, newline="") as fh:
         for row in csv.DictReader(fh):
-            if row.get("transaction") != "logging":
+            if row.get("transaction", "") not in ("", "logging"):  # blank = older clients that omit it
                 continue
             name = row.get("name", "")
             if names and name.lower() not in names:
@@ -97,7 +97,7 @@ def main():
         ax.grid(True, alpha=0.3)
         if len(entries) > 1 or loc is None:
             ax.legend(title="location", loc="upper left", fontsize="small")
-    title = "logger.csv"
+    title = args.file
     if loc:
         title += f" - {args.location}"
     if start:
