@@ -299,3 +299,14 @@ This will check:
      - CORS issues (though CORS is enabled by default)
 
 See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed troubleshooting steps.
+
+## Plotting
+
+`plot_logger.py` plots measures from `logger.csv` over time. Dependencies are managed with [uv](https://docs.astral.sh/uv/) (see `pyproject.toml`):
+
+```bash
+uv run plot_logger.py --name temperature --location Office --start-date 2026-12-07 --start-time 08:00
+uv run plot_logger.py --help
+```
+
+`uv run` creates `.venv` and installs matplotlib automatically on first use.

@@ -11,3 +11,8 @@ logger.csv
 
 # OS
 .DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.png
