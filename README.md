@@ -307,6 +307,7 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed troubleshooting steps.
 ```bash
 uv run plot_logger.py --name temperature --location Office --start-date 2026-12-07 --start-time 08:00
 uv run plot_logger.py -n temperature -n humidity -o plot.png
+uv run plot_logger.py -n temperature -l Office -d 2026-12-07 --report
 uv run plot_logger.py --help
 ```
 
@@ -318,6 +319,7 @@ uv run plot_logger.py --help
 | `-t`, `--start-time` | Start time, `HH:MM[:SS]` (UTC). Default `00:00`; with no date, means today |
 | `-o`, `--output` | Save to an image file instead of opening a window |
 | `-f`, `--file` | CSV file to read. Default: `logger.csv` |
+| `-r`, `--report` | Print daily count, low, high and mean for each measure and location (days are UTC). No plot unless `--output` is also given |
 
 Notes:
 - Only measurement rows (transaction `logging` or blank) are plotted; notes and `set_location` rows are skipped.

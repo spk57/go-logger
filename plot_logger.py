@@ -5,6 +5,7 @@ Examples:
   uv run plot_logger.py --name temperature --location Office
   uv run plot_logger.py -n humidity -l pumproom --start-date 2026-12-01 --start-time 08:00
   uv run plot_logger.py -n temperature -n humidity --start-date 2026-12-07 -o out.png
+  uv run plot_logger.py -n temperature -l Office --start-date 2026-12-07 --report
 
 Run with uv (installs matplotlib automatically): uv run plot_logger.py ...
 """
@@ -30,7 +31,22 @@ def parse_args():
                    help="start time, HH:MM[:SS] (UTC; default 00:00; used with --start-date, "
                         "or today if only a time is given)")
     p.add_argument("-o", "--output", help="save to image file instead of showing a window")
+    p.add_argument("-r", "--report", action="store_true",
+                   help="print daily high/low/mean per measure and location (UTC days); "
+                        "no plot unless --output is also given")
     return p.parse_args()
+
+
+def print_report(series):
+    for (name, loc), (xs, ys) in sorted(series.items()):
+        days = defaultdict(list)
+        for ts, val in zip(xs, ys):
+            days[ts.astimezone(timezone.utc).date()].append(val)
+        print(f"\n{name} - {loc}")
+        print(f"  {'Date (UTC)':<10}  {'Count':>6}  {'Low':>8}  {'High':>8}  {'Mean':>8}")
+        for day, vals in sorted(days.items()):
+            print(f"  {day.isoformat():<10}  {len(vals):>6}  {min(vals):>8.2f}  "
+                  f"{max(vals):>8.2f}  {sum(vals) / len(vals):>8.2f}")
 
 
 def parse_start(date_s, time_s):
@@ -82,6 +98,11 @@ def main():
 
     if not series:
         sys.exit("No matching data.")
+
+    if args.report:
+        print_report(series)
+        if not args.output:
+            return
 
     # One subplot per measure name so differing units don't share an axis.
     by_name = defaultdict(list)
